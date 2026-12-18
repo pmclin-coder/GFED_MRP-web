@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>日日好食 · 生管通 連線測試頁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>日日好食 · 生管通　連線測試頁</h1>
+  <p class="muted">區塊 0A：確認「網頁 → Render → 資料庫」整條路是通的，BOM 算得對。</p>
+
+  <section>
+    <h2>1. 後端網址</h2>
+    <div class="row">
+      <input id="api-url" type="url" placeholder="https://gfed-hub.onrender.com" autocomplete="off">
+      <button id="btn-check" type="button">測試連線</button>
+    </div>
+    <p class="hint">網址會記在這台電腦的瀏覽器裡。Render 免費方案閒置後第一次連線可能要等 1 分鐘。</p>
+    <ul id="check-result" class="result"></ul>
+  </section>
+
+  <section>
+    <h2>2. 管理員金鑰</h2>
+    <div class="row">
+      <input id="admin-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off">
+    </div>
+    <p class="hint">只放在這個分頁的記憶體裡，關掉分頁就消失，不會存檔。</p>
+  </section>
+
+  <section>
+    <h2>3. 上傳範例資料</h2>
+    <div class="row">
+      <input id="seed-file" type="file" accept=".json,application/json">
+      <button id="btn-seed" type="button">上傳</button>
+    </div>
+    <p class="hint">範例資料檔放在你電腦上（GFED_data 資料夾），不放進 GitHub。重複上傳同一份不會重複寫入。</p>
+    <p id="seed-result" class="result"></p>
+  </section>
+
+  <section>
+    <h2>4. 查 BOM</h2>
+    <div class="row">
+      <input id="bom-code" type="text" placeholder="品項代碼" autocomplete="off">
+      <input id="bom-qty" type="text" value="100" class="narrow" inputmode="decimal">
+      <button id="btn-bom" type="button">計算</button>
+    </div>
+    <p id="bom-result" class="result"></p>
+    <table id="bom-totals" hidden>
+      <thead>
+        <tr><th>攤平到最底層</th><th class="num">需要數量</th><th class="num">換成採購單位</th><th class="num">採購至少</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h3 id="bom-tree-title" hidden>結構</h3>
+    <ul id="bom-tree" class="tree"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

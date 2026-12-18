@@ -1,0 +1,12 @@
+# 真實資料不進公開儲存庫
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.json
+
+# 編輯器與系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
